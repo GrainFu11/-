@@ -1,0 +1,86 @@
+=== 数据库连接问题解决方案 ===
+
+问题描述：
+应用程序启动时出现数据库连接错误，无法连接到SQL Server或LocalDB。
+
+可能的原因：
+1. LocalDB未安装或未正确配置
+2. SQL Server连接字符串配置错误
+3. 数据库不存在或表结构不完整
+4. 权限问题
+
+解决方案：
+
+=== 方案1：使用LocalDB（推荐）===
+
+步骤1：检查LocalDB是否安装
+- 打开命令提示符
+- 运行：sqllocaldb info
+- 如果显示"MSSQLLocalDB"，说明已安装
+
+步骤2：启动LocalDB实例
+- 运行：sqllocaldb start MSSQLLocalDB
+
+步骤3：创建数据库
+- 运行：sqlcmd -S (localdb)\MSSQLLocalDB -E -Q "CREATE DATABASE UrlManager"
+
+步骤4：创建表结构
+- 使用CreateDatabase.sql脚本创建表和初始数据
+- 运行：sqlcmd -S (localdb)\MSSQLLocalDB -E -d UrlManager -i CreateDatabase.sql
+
+=== 方案2：使用SQL Server Express ===
+
+步骤1：修改App.config连接字符串
+```xml
+<add name="DefaultConnection"
+     connectionString="Data Source=.\SQLEXPRESS;Initial Catalog=UrlManager;Integrated Security=True;Connect Timeout=30;"
+     providerName="System.Data.SqlClient" />
+```
+
+步骤2：创建数据库和表
+- 使用SQL Server Management Studio或命令行创建数据库
+- 执行CreateDatabase.sql脚本
+
+=== 方案3：使用完整SQL Server ===
+
+步骤1：修改App.config连接字符串
+```xml
+<add name="DefaultConnection"
+     connectionString="Data Source=服务器名;Initial Catalog=UrlManager;User ID=用户名;Password=密码;Connect Timeout=30;"
+     providerName="System.Data.SqlClient" />
+```
+
+=== 故障排除 ===
+
+问题1：LocalDB实例不存在
+解决：运行 sqllocaldb create MSSQLLocalDB
+
+问题2：连接超时
+解决：检查防火墙设置，确保SQL Server端口开放
+
+问题3：权限不足
+解决：使用Windows身份验证或确保SQL登录账户有足够权限
+
+问题4：数据库文件损坏
+解决：删除数据库并重新创建
+
+=== 验证连接 ===
+
+运行TestLocalDB.bat批处理文件来验证所有连接步骤。
+
+=== 备用方案 ===
+
+如果所有数据库方案都失败，应用程序将使用内存存储：
+- 数据仅在程序运行时保存在内存中
+- 程序关闭后数据丢失
+- 适合演示和测试使用
+
+=== 联系支持 ===
+
+如果以上方案都无法解决问题，请提供以下信息：
+1. 操作系统版本
+2. SQL Server版本
+3. 完整的错误信息
+4. 已尝试的解决方案
+
+--- 解决方案结束 ---

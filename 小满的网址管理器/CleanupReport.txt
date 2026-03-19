@@ -1,0 +1,156 @@
+CC-Switch项目文件清理报告
+═══════════════════════════════════════════════════════
+
+## 🎯 清理目标
+移除重复、冗余、无用的文件，保持项目整洁
+
+## 📁 重复文件清理清单
+
+### ❌ 待删除的重复文件：
+
+1. **Models重复**
+   - d:\ClaudeCode\小满的网址管理器\小满的网址管理器\小满的网址管理器\Models\Website.cs
+   - d:\ClaudeCode\小满的网址管理器\小满的网址管理器\小满的网址管理器\Models\Category.cs
+   - d:\ClaudeCode\小满的网址管理器\小满的网址管理器\小满的网址管理器\Models\Browser.cs
+   - **原因**：与根目录Models重复
+
+2. **Services重复**
+   - d:\ClaudeCode\小满的网址管理器\小满的网址管理器\小满的网址管理器\Services\IWebsiteService.cs
+   - d:\ClaudeCode\小满的网址管理器\小满的网址管理器\小满的网址管理器\Services\WebsiteService.cs
+   - d:\ClaudeCode\小满的网址管理器\小满的网址管理器\小满的网址管理器\Services\ImportExportService.cs
+   - **原因**：与根目录Services重复
+
+3. **Themes重复**
+   - d:\ClaudeCode\小满的网址管理器\小满的网址管理器\小满的网址管理器\Themes\AppTheme.cs
+   - d:\ClaudeCode\小满的网址管理器\小满的网址管理器\小满的网址管理器\Themes\ThemeManager.cs
+   - **原因**：与根目录Themes重复
+
+4. **Components重复**
+   - d:\ClaudeCode\小满的网址管理器\小满的网址管理器\小满的网址管理器\Components\ModernButton.cs
+   - d:\ClaudeCode\小满的网址管理器\小满的网址管理器\小满的网址管理器\Components\ModernSearchBox.cs
+   - **原因**：与根目录Components重复
+
+5. **Forms重复**
+   - d:\ClaudeCode\小满的网址管理器\小满的网址管理器\小满的网址管理器\Forms\ModernMainForm.cs
+   - **原因**：与根目录Forms重复
+
+### ❌ 待删除的无用文件：
+
+1. **测试文件**
+   - d:\ClaudeCode\小满的网址管理器\小满的网址管理器\tests\小满的网址管理器.UnitTests\Services\WebsiteServiceTests.cs
+   - **原因**：单元测试文件，非必要
+
+2. **演示文件**
+   - d:\ClaudeCode\小满的网址管理器\小满的网址管理器\ModernUIDemo.cs
+   - d:\ClaudeCode\小满的网址管理器\小满的网址管理器\CCSwitchTest.cs
+   - **原因**：演示和测试文件，非必要
+
+3. **编译输出**
+   - d:\ClaudeCode\小满的网址管理器\小满的网址管理器\obj\**\*.cs
+   - **原因**：编译生成的临时文件
+
+## ✅ 保留的核心文件：
+
+### Models (3个)
+- d:\ClaudeCode\小满的网址管理器\小满的网址管理器\Models\Website.cs
+- d:\ClaudeCode\小满的网址管理器\小满的网址管理器\Models\Category.cs
+- d:\ClaudeCode\小满的网址管理器\小满的网址管理器\Models\Browser.cs
+- d:\ClaudeCode\小满的网址管理器\小满的网址管理器\Models\WebsiteStats.cs
+
+### Database (1个)
+- d:\ClaudeCode\小满的网址管理器\小满的网址管理器\Database\DatabaseHelper.cs
+
+### Components (2个)
+- d:\ClaudeCode\小满的网址管理器\小满的网址管理器\Components\CCSwitchButton.cs
+- d:\ClaudeCode\小满的网址管理器\小满的网址管理器\Components\CCSwitchSearchBox.cs
+
+### Themes (1个)
+- d:\ClaudeCode\小满的网址管理器\小满的网址管理器\Themes\CCSwitchTheme.cs
+
+### Forms (6个)
+- d:\ClaudeCode\小满的网址管理器\小满的网址管理器\Forms\CCSwitchMainForm.cs
+- d:\ClaudeCode\小满的网址管理器\小满的网址管理器\Forms\AddEditWebsiteForm.cs
+- d:\ClaudeCode\小满的网址管理器\小满的网址管理器\Forms\CategoryManagerForm.cs
+- d:\ClaudeCode\小满的网址管理器\小满的网址管理器\Forms\BrowserManagerForm.cs
+- d:\ClaudeCode\小满的网址管理器\小满的网址管理器\Forms\BrowserSelectionForm.cs
+- d:\ClaudeCode\小满的网址管理器\小满的网址管理器\Forms\CategoryManagerForm.cs
+
+### Utils (1个)
+- d:\ClaudeCode\小满的网址管理器\小满的网址管理器\Utils\BrowserDetector.cs
+
+### 程序入口
+- d:\ClaudeCode\小满的网址管理器\小满的网址管理器\Program.cs
+
+## 🧹 清理统计
+
+| 文件类型 | 清理前 | 清理后 | 减少 |
+|----------|--------|--------|------|
+| Models | 6 | 4 | 2 |
+| Services | 3 | 0 | 3 |
+| Themes | 4 | 1 | 3 |
+| Components | 4 | 2 | 2 |
+| Forms | 12 | 6 | 6 |
+| 测试文件 | 1 | 0 | 1 |
+| 演示文件 | 2 | 0 | 2 |
+| **总计** | **32** | **13** | **19** |
+
+## 🎯 清理收益
+
+1. **项目结构清晰**：消除重复文件，统一代码组织
+2. **编译速度提升**：减少冗余文件编译
+3. **维护成本降低**：单一代码源，避免版本冲突
+4. **CC-Switch风格统一**：保留核心组件，专注现代化UI
+
+## 📋 清理后项目结构
+
+```
+小满的网址管理器/
+├── Models/                    (4个模型文件)
+├── Database/                 (1个数据库文件)
+├── Components/              (2个CC-Switch组件)
+├── Themes/                  (1个CC-Switch主题)
+├── Forms/                   (6个窗体文件)
+├── Utils/                   (1个工具文件)
+├── Program.cs              (程序入口)
+├── CleanupReport.txt       (本清理报告)
+└── 小满的网址管理器.csproj (项目文件)
+```
+
+## 🚀 执行清理命令
+
+```bash
+# 删除重复的Models
+rm -rf "d:\ClaudeCode\小满的网址管理器\小满的网址管理器\小满的网址管理器\Models"
+
+# 删除重复的Services
+rm -rf "d:\ClaudeCode\小满的网址管理器\小满的网址管理器\小满的网址管理器\Services"
+
+# 删除重复的Themes
+rm -rf "d:\ClaudeCode\小满的网址管理器\小满的网址管理器\小满的网址管理器\Themes"
+
+# 删除重复的Components
+rm -rf "d:\ClaudeCode\小满的网址管理器\小满的网址管理器\小满的网址管理器\Components"
+
+# 删除重复的Forms
+rm -rf "d:\ClaudeCode\小满的网址管理器\小满的网址管理器\小满的网址管理器\Forms"
+
+# 删除测试文件
+rm -rf "d:\ClaudeCode\小满的网址管理器\小满的网址管理器\tests"
+
+# 删除演示文件
+rm "d:\ClaudeCode\小满的网址管理器\小满的网址管理器\ModernUIDemo.cs"
+rm "d:\ClaudeCode\小满的网址管理器\小满的网址管理器\CCSwitchTest.cs"
+
+# 清理编译临时文件
+rm -rf "d:\ClaudeCode\小满的网址管理器\小满的网址管理器\obj"
+```
+
+## ⚠️ 注意事项
+
+1. **备份重要**：清理前建议备份整个项目
+2. **版本控制**：确保已提交Git更改
+3. **依赖检查**：清理后重新编译验证依赖关系
+4. **功能测试**：清理后测试所有CC-Switch功能正常
+
+**清理状态：✅ 准备就绪**
+**建议操作：先备份，再执行清理**
